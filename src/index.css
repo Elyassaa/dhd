@@ -1,1 +1,21 @@
 @import "tailwindcss";
+
+
+main{
+    @apply h-300;
+}
+.my-container {
+  @apply flex fixed w-full justify-between p-2 bg-orange-400 text-white shadow-md shadow-orange-100;
+}
+
+.dark .my-container {
+  @apply bg-sky-900 text-white;            /* dark-only */
+}
+
+
+.darkIcon{
+    @apply text-sky-800 p-1;
+}
+.lightIcon{
+    @apply hover:text-yellow-400;
+}

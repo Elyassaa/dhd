@@ -1,23 +1,36 @@
 import { MdDarkMode } from "react-icons/md";
-import React,{useState} from "react";
-
+import { CiLight } from "react-icons/ci";
+import React, { useState,useEffect } from "react";
+import { SearchBar } from "./components/SearchBar";
 
 export default function App() {
-  const [mode,setMode] = useState('light');
-  function handleMode() {
-       setMode(mode === "light" ? "dark" : "light");
-  }
-  return (
-    <>
-    <div className=" flex justify-between p-2 bg-fixed ">
-      <p>
-        Hello
-      </p>
-      <div onClick={handleMode}  className=" items-center w-10 h-10  rounded-full cursor-pointer bg-slate-100 p-1">
-        <MdDarkMode size={30} className="hover:text-sky-800"/>
+  const [mode, setMode] = useState("light");
 
+  function handleMode() {
+    setMode(mode === "light" ? "dark" : "light");
+  }
+  useEffect(() => {
+  if (mode === "dark") {
+    document.documentElement.classList.add("dark");  // adds "dark" to <html>
+  } else {
+    document.documentElement.classList.remove("dark"); // removes it
+  }
+}, [mode]); 
+
+  return (
+    <main>
+      <div
+        className="my-container">
+        <p>Hello</p>
+        <div
+          onClick={handleMode}
+          className="w-9 h-9 rounded-full cursor-pointer flex items-center justify-center"
+        >
+          {mode === "light" ? (<MdDarkMode className="darkIcon" size={35} />):(<CiLight className="lightIcon" size={25} />
+      )}  
+        </div>
       </div>
-    </div>
-    </>
+      
+    </main>
   );
 }
