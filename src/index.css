@@ -1,21 +1,65 @@
 @import "tailwindcss";
 
 
-main{
-    @apply h-300;
-}
-.my-container {
-  @apply flex fixed w-full justify-between p-2 bg-orange-400 text-white shadow-md shadow-orange-100;
+.my-main{
+    @apply flex flex-col pt-20 items-center
+      bg-gradient-to-br from-amber-400 to-orange-600
+     w-full h-screen 
+     min-w-60 min-h-96
+     md:min-h-90 lg:min-h-96;
+    }
+    .dark .my-main{
+      @apply bg-black
+    }
+.my-header {
+  @apply flex flex-row-reverse fixed items-center top-0 z-1000 w-full justify-between p-1 text-black shadow-md
+  bg-slate-300;
 }
 
-.dark .my-container {
-  @apply bg-sky-900 text-white;            /* dark-only */
+.theme{
+  @apply w-9 h-9 rounded-full cursor-pointer flex items-center justify-center;
+}
+.logo-page img{
+  @apply w-18 h-full backdrop-opacity-100 ;
+}
+.dhd-logo{
+  @apply flex items-center justify-center p-1
+}
+
+.dark .my-header {
+  @apply bg-sky-900 text-white flex items-center;          /* dark-only */
 }
 
 
 .darkIcon{
-    @apply text-sky-800 p-1;
+    @apply text-sky-800 p-1 ;
 }
 .lightIcon{
     @apply hover:text-yellow-400;
+}
+
+.card{
+    @apply w-90 max-h-900 p-4 rounded-2xl bg-slate-300 items-center drop-shadow-2xl
+ }
+
+.input-wrapper{
+     @apply flex items-center w-full h-10 py-1 px-3 border rounded-lg bg-white shadow-md
+}
+ #search-icon{
+  @apply  text-sky-600;
+}
+.search-bar{
+    @apply outline-none w-full h-full 
+}
+
+.search-main{
+    @apply flex gap-3.5  items-center w-full h-10 py-1 px-2 font-semibold 
+}
+.results-list{
+  @apply flex flex-col  mt-2 bg-white rounded-lg p-1 px-3 w-full max-h-11/12
+  shadow-lg overflow-y-scroll divide-black justify-center
+}
+
+.result-part{
+  @apply w-full my-5 p-4 border border-slate-600 rounded-md shadow-lg 
 }
